@@ -108,6 +108,9 @@ val LibraryTypography = Typography(
     bodyLarge = style(18.sp, FontWeight.Normal, 1.45.em),
     labelLarge = style(18.sp, FontWeight.SemiBold, 1.25.em),
     bodyMedium = style(16.sp, FontWeight.Normal, 1.4.em),
+    // Material blends this one with bodyLarge for the label of a text field. Blending em with the
+    // default's sp crashes, so both need the same unit.
+    bodySmall = style(16.sp, FontWeight.Normal, 1.4.em),
 )
 
 private val LibraryShapes = Shapes(

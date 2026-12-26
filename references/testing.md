@@ -33,7 +33,7 @@ fun greekIsReadableAtTheLargestSize() {
 }
 ```
 
-`assertTextIsReadable` scrolls to every text and reports text that is cut off, ends in dots, has a word cut in two, lies outside the screen, is hidden by a parent, or overlaps another text.
+`assertTextIsReadable` scrolls to every text and reports text that is cut off, ends in dots, has a word cut in two, lies outside the screen, is hidden by a parent, or overlaps another text. In a text field it reports typed text that is partly hidden.
 
 The example passes its words into the page as a value, so a shared test can show both languages. An app with string resources needs another way, for example a page that takes its texts as a parameter, or `RuntimeEnvironment.setQualifiers("+el")` in tests that run only on Android. **[advice]**, not in the example.
 

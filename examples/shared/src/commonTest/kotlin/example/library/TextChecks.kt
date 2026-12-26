@@ -21,6 +21,26 @@ private val isPressable = SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick
 private val SemanticsNode.text: String
     get() = config.getOrNull(SemanticsProperties.Text)?.joinToString() ?: "node $id"
 
+/** A field holds its own label and help, and an email address has no words, so it has its own check. */
+private val SemanticsNode.isField: Boolean get() = SemanticsProperties.EditableText in config
+
+private val SemanticsNode.parents: Sequence<SemanticsNode> get() = generateSequence(parent) { it.parent }
+
+private val SemanticsNode.isInsideField: Boolean get() = parents.any { it.isField }
+
+/** `performScrollTo` stops at the nearest thing that scrolls. For a label or help text that is its field. */
+private fun SemanticsNode.scrollPageTo() {
+    val page = parents.firstOrNull { !it.isField && SemanticsActions.ScrollBy in it.config } ?: return
+    val distance = positionInRoot.y - page.boundsInRoot.top
+    page.config[SemanticsActions.ScrollBy].action?.invoke(0f, distance)
+}
+
+private val SemanticsNode.typed: String
+    get() = config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
+
+private fun TextLayoutResult.isWiderThan(field: SemanticsNode): Boolean =
+    (0 until lineCount).any { getLineRight(it) - getLineLeft(it) > field.size.width }
+
 private val SemanticsNode.layoutResult: TextLayoutResult?
     get() = mutableListOf<TextLayoutResult>()
         .also { results ->
@@ -40,8 +60,14 @@ fun ComposeUiTest.textProblems(): List<String> = buildList {
         } catch (_: AssertionError) {
         }
         waitForIdle()
+        texts.fetchSemanticsNodes()[index].let { if (it.isInsideField) runOnIdle(it::scrollPageTo) }
+        waitForIdle()
         val all = texts.fetchSemanticsNodes()
         val node = all[index]
+        if (node.isField) {
+            node.layoutResult?.let { if (it.isWiderThan(node)) add("Typed text is partly hidden: ${node.typed}") }
+            return@repeat
+        }
         if (node.text.isBlank()) return@repeat
         val result = node.layoutResult ?: return@repeat
 
@@ -57,7 +83,7 @@ fun ComposeUiTest.textProblems(): List<String> = buildList {
         if (visible.height < min(node.size.height.toFloat(), root.height / 3) - 1) {
             add("Hidden behind something: ${node.text}")
         }
-        all.filter { it.id != node.id && it.text.isNotBlank() && it.boundsInRoot.overlapsMoreThanAPixel(visible) }
+        all.filter { it.id != node.id && !it.isField && it.text.isNotBlank() && it.boundsInRoot.overlapsMoreThanAPixel(visible) }
             .forEach { add("Overlap: ${node.text} / ${it.text}") }
     }
 }.distinct()

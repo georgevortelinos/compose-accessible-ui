@@ -1,5 +1,6 @@
 package example.library.layout
 
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,7 +24,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import example.library.theme.Space
@@ -49,8 +52,13 @@ fun ActionScreen(
     afterAction: @Composable ColumnScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val focus = LocalFocusManager.current
     Surface(
-        modifier = Modifier.fillMaxSize().semantics { paneTitle = name },
+        modifier = Modifier
+            .fillMaxSize()
+            .semantics { paneTitle = name }
+            // iPhone's number keyboard has no key to close it. A tap beside the fields does it.
+            .pointerInput(focus) { detectTapGestures { focus.clearFocus() } },
         color = MaterialTheme.colorScheme.background,
     ) {
         // The bottom is left out: content scrolls behind the home indicator instead of stopping above

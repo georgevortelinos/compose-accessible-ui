@@ -1,6 +1,6 @@
 ---
 name: compose-accessible-ui
-description: Design, build, review and test Compose Multiplatform screens (Android and iPhone, Material 3) that look good and still work at the largest text size in the phone's accessibility settings. Use this whenever someone creates, redesigns, restyles or reviews a screen, theme or component in shared Compose UI code, and whenever they mention large text, font scale, Dynamic Type, text or buttons that are cut off, overlap or disappear, long translations, older users, TalkBack, VoiceOver, contrast, touch targets or reduced motion in a Compose or KMP app (Android-only Jetpack Compose too), even if they only say "make this screen look better" and never say "accessibility". Not for SwiftUI-only, XML View, web or desktop UI, or for Compose work without UI, such as navigation graphs, state, recomposition performance, networking or build files.
+description: Design, build, review and test Compose Multiplatform screens (Android and iPhone, Material 3) that look good and still work at the largest text size in the phone's accessibility settings. Use this whenever someone creates, redesigns, restyles or reviews a screen, theme or component in shared Compose UI code, and whenever they mention large text, font scale, Dynamic Type, text or buttons that are cut off, overlap or disappear, long translations, forms, text fields or a keyboard that covers them, older users, TalkBack, VoiceOver, contrast, touch targets or reduced motion in a Compose or KMP app (Android-only Jetpack Compose too), even if they only say "make this screen look better" and never say "accessibility". Not for SwiftUI-only, XML View, web or desktop UI, or for Compose work without UI, such as navigation graphs, state, recomposition performance, networking or build files.
 ---
 
 # Compose UI that works at the largest text
@@ -27,6 +27,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - **Fixed heights cut text off.** Use `heightIn(min = …)`, and let the screen scroll.
 - **`hasVisualOverflow` in tests gives false alarms.** Use the checks in `TextChecks.kt`.
 - **`DeviceConfigurationOverride.FontScale` throws on iOS**, so it cannot be used in shared tests.
+- **On iPhone, the page can move twice when the keyboard opens**, number keyboards have no "Next", and a hidden password reaches VoiceOver as plain text. See `references/forms.md` for any screen with a text field.
 - **Animations already follow "reduce motion"** on both platforms. Do not write a second switch for normal Compose animations.
 
 ## Rules for a screen
@@ -38,6 +39,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - No `maxLines` or ellipsis on text people need. If a list must shorten a preview, the full text is one press away.
 - One word is never cut in two. Shrinking a little is allowed only for this (`WholeWords.kt`).
 - Text and buttons use `sp`; padding, gaps and pictures use `dp`, so large text does not waste its room on larger gaps.
+- In a form, the label, help and error are above the field. The keyboard covers what is below it (`FormField.kt`).
 - Result messages appear next to the button that caused them. At large text, the top of the page is out of sight.
 - A visible way back with a word on it. iPhone has no system back button.
 - Colour is never the only sign of a state.
@@ -45,7 +47,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 ## Checklist before saying it is done
 
 - [ ] Default and largest text, on Android and iPhone, 320 dp wide, in the longest language
-- [ ] Landscape or keyboard open: the field and the main button can still be reached
+- [ ] Landscape or keyboard open: the field with its label and error is visible, and the main button can be reached
 - [ ] Contrast: 4.5 for text, 3 for borders and icons that carry meaning, in light and dark
 - [ ] Pressable things are at least 48 dp high and wide as people see them; 56 dp for older people
 - [ ] Headings marked, decoration silent, rows read as one item, state is spoken
@@ -59,10 +61,11 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 | `references/theme.md` | Colours, text styles, spacing, dark theme |
 | `references/text-size.md` | Anything about how text grows, or an iPhone that differs from Android |
 | `references/layout.md` | Rows, pinned buttons, long words, long languages |
+| `references/forms.md` | Any text field, errors, keyboard, passwords, suggestions |
 | `references/screen-readers.md` | TalkBack, VoiceOver, touch size, contrast, motion |
 | `references/android-ios.md` | Insets, keyboard, back, other platform differences |
 | `references/testing.md` | UI tests for large text |
 
-`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names instead of copying the library look.
+`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names instead of copying the library look.
 
 Facts in the references are marked: **[ran]** seen in this project's tests or on a simulator, **[docs]** in official documentation, **[source]** read in the Compose 1.13.0 source, **[advice]** a judgement. They were checked with Compose Multiplatform 1.13.0. With another version, check again those marked [ran] or [source].

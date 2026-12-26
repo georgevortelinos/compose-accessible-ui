@@ -19,8 +19,11 @@
 ## Keyboard
 
 - `imePadding()` makes the page shorter, and scrolling then brings the focused field into view.
-- By default, Compose on iOS also moves the view itself so that the focused field is above the keyboard (`OnFocusBehavior.FocusableAboveKeyboard`) **[source]**. Together with `imePadding()` the page can move twice. If it does, set `onFocusBehavior = OnFocusBehavior.DoNothing` in `ComposeUIViewController(configure = { … })`. The example has no text field, so this was not tried in it.
-- Check with a real keyboard on both platforms. The space left at the largest text is small.
+- By default, Compose on iOS also moves the view itself, and the page then moves twice **[ran]**. Set `onFocusBehavior = OnFocusBehavior.DoNothing`, as in `MainViewController.kt`.
+- iPhone's number keyboards have no key to go on or to close them. **[ran]**
+- `contentType` for suggestions works on Android only. **[source]**
+
+The solutions are in `forms.md`.
 
 ## Back
 

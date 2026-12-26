@@ -8,6 +8,8 @@
   {"query": "set up a Material 3 theme with light and dark colors and typography for a new KMP app for a museum, android + ios", "should_trigger": true},
   {"query": "VoiceOver reads the price and the label as two separate things in our Compose iOS app, TalkBack too. How should the card be built?", "should_trigger": true},
   {"query": "these two buttons sit next to each other in a Row and in Greek the second one disappears. Compose, shared code. fix pls", "should_trigger": true},
+  {"query": "on iphone the keyboard covers the error text in our sign up form, compose multiplatform. users don't see what they did wrong", "should_trigger": true},
+  {"query": "Validate the signup payload in our Ktor backend and return a list of field errors as JSON for the app", "should_trigger": false},
   {"query": "Our SwiftUI app truncates labels at AX5 Dynamic Type. Fix ProfileView.swift so that it stacks vertically.", "should_trigger": false},
   {"query": "Set up Navigation 3 with a nested graph in our Compose Multiplatform project and pass a typed argument to the detail route", "should_trigger": false},
   {"query": "My Compose Multiplatform iOS build fails with 'Undefined symbols for architecture arm64' after going to Kotlin 2.5. Fix build.gradle.kts", "should_trigger": false},

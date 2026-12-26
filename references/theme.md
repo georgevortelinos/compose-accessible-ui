@@ -17,7 +17,7 @@ Example: `examples/shared/src/commonMain/kotlin/example/library/theme/LibraryThe
 - Body text: 18 sp for older people, 16 to 17 for a general audience **[advice]**. Apple's default is 17 points and its minimum 11 **[docs]** [HIG](https://developer.apple.com/design/human-interface-guidelines/accessibility).
 - Do not start with giant text "for accessibility". Most people see the default size, and those who need more have set it on their phone.
 - Titles may start large, but they grow less than body text at large settings, so check that they are still clearly the title. Weight helps when the sizes come close.
-- Line height in `em` follows the font size, also when `WholeWords` makes it smaller. About 1.1 to 1.25 for titles and 1.4 to 1.5 for body **[advice]**. Never in `dp`.
+- Line height in `em` follows the font size, also when `WholeWords` makes it smaller. About 1.1 to 1.25 for titles and 1.4 to 1.5 for body **[advice]**. Never in `dp`. Then set `bodySmall` in `em` too, or text fields with a label crash **[ran]**; see `forms.md`.
 - Avoid thin weights and text in capitals. Do not justify text.
 
 ## Spacing and size

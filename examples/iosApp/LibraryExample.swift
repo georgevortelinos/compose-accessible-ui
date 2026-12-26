@@ -16,6 +16,7 @@ struct LibraryScreen: UIViewControllerRepresentable {
         let options = ProcessInfo.processInfo.arguments
         return MainViewControllerKt.mainViewController(
             before: options.contains("before"),
+            form: options.contains("form"),
             greek: options.contains("greek")
         )
     }

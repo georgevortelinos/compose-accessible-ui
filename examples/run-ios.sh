@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs the example on a booted iPhone simulator, without an Xcode project.
-# Usage: ./run-ios.sh <simulator id or "booted"> [before] [greek]
+# Usage: ./run-ios.sh <simulator id or "booted"> [before|form] [greek]
 set -e
 cd "$(dirname "$0")"
 device="$1"; shift
