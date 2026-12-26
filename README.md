@@ -4,6 +4,8 @@ A skill for [Claude](https://claude.com/claude-code) about one thing: Compose Mu
 
 ![The same screen before and after, at normal and at the largest text size](images/before-after.png)
 
+> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design, screen readers and motion is shorter, and has been tried on only two example screens. Not covered yet: forms and the keyboard, lists, dialogs, navigation bars, tablets and right-to-left languages.
+
 ## What it does
 
 With this skill, Claude
