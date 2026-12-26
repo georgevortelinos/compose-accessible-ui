@@ -1,0 +1,20 @@
+[
+  {"query": "our recipe app is compose multiplatform. the recipe detail screen in shared/src/commonMain looks really boring, like every material app. can you make it look better?", "should_trigger": true},
+  {"query": "a user with an iphone sent me a screenshot where the Save button text is cut off, she has the text size set very big. its a KMP app with compose ui, where do i start", "should_trigger": true},
+  {"query": "Create the settings screen for our Compose Multiplatform library app: language, notifications, text about privacy and a sign out button. Follow the theme that is in core/ui.", "should_trigger": true},
+  {"query": "Review BookingScreen.kt before I merge. It's shared Compose code for Android and iOS and most of our customers are over 65.", "should_trigger": true},
+  {"query": "why is text in my compose multiplatform app smaller on iPhone than in Apple's own apps when I turn on larger accessibility sizes?", "should_trigger": true},
+  {"query": "I need UI tests in commonTest that fail when German labels overlap or get truncated at 200% font scale", "should_trigger": true},
+  {"query": "set up a Material 3 theme with light and dark colors and typography for a new KMP app for a museum, android + ios", "should_trigger": true},
+  {"query": "VoiceOver reads the price and the label as two separate things in our Compose iOS app, TalkBack too. How should the card be built?", "should_trigger": true},
+  {"query": "these two buttons sit next to each other in a Row and in Greek the second one disappears. Compose, shared code. fix pls", "should_trigger": true},
+  {"query": "Our SwiftUI app truncates labels at AX5 Dynamic Type. Fix ProfileView.swift so that it stacks vertically.", "should_trigger": false},
+  {"query": "Set up Navigation 3 with a nested graph in our Compose Multiplatform project and pass a typed argument to the detail route", "should_trigger": false},
+  {"query": "My Compose Multiplatform iOS build fails with 'Undefined symbols for architecture arm64' after going to Kotlin 2.5. Fix build.gradle.kts", "should_trigger": false},
+  {"query": "Make our React landing page accessible: contrast, aria labels and text zoom to 200%", "should_trigger": false},
+  {"query": "convert this ViewModel from LiveData to StateFlow and add unit tests, the compose screen stays as it is", "should_trigger": false},
+  {"query": "Write the Ktor client for the recipe API in our KMP app, with retry and error mapping", "should_trigger": false},
+  {"query": "activity_main.xml has a ConstraintLayout where the TextViews overlap with large font size, old android views app. fix it", "should_trigger": false},
+  {"query": "Our LazyColumn in compose recomposes every row on each scroll. Find out why with the compiler reports and make it stable.", "should_trigger": false},
+  {"query": "draw me a poster for the library's summer reading event as an svg, big text, readable for older people", "should_trigger": false}
+]

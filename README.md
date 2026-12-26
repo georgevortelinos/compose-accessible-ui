@@ -1,0 +1,60 @@
+# compose-accessible-ui
+
+A skill for [Claude](https://claude.com/claude-code) about one thing: Compose Multiplatform screens for Android and iPhone that look good **and** still work at the largest text size in the phone's accessibility settings.
+
+![The same screen before and after, at normal and at the largest text size](images/before-after.png)
+
+## What it does
+
+With this skill, Claude
+
+- chooses a visual direction before writing code, so that the app does not look like a Material sample
+- sets up a Material 3 theme for light and dark, with normal text that grows with the phone's setting and is never capped
+- builds layouts that change when text is large: columns go below each other, pages scroll, the main button stays reachable, words stay whole
+- takes care of TalkBack, VoiceOver, touch size, contrast and reduced motion
+- knows where Android and iPhone differ. For example, Compose 1.13.0 enlarges text on iPhone at most 1.8 times, much less than iPhone's own apps
+- writes UI tests that find text that is cut off, split or overlapping
+
+## Install
+
+Copy this folder to `~/.claude/skills/compose-accessible-ui` for all your projects, or to `.claude/skills/compose-accessible-ui` inside one project. Start a new Claude Code session. Claude uses the skill by itself when you work on Compose screens, or when you type `/compose-accessible-ui`.
+
+`examples/` and `images/` are for people and for checking. The skill refers to the Kotlin files in `examples/`, so keep that folder.
+
+## Tested versions
+
+| | |
+|---|---|
+| Compose Multiplatform, Material 3 | 1.13.0 |
+| Kotlin | 2.5.0 |
+| Gradle, Android Gradle Plugin | 9.8.1, 9.4.1 |
+| JDK | 21 |
+| Android | minSdk 24, compileSdk 37.1 |
+| Robolectric (tests only) | 4.18.1 |
+| Xcode | 27.3 |
+
+**Compiled:** every Kotlin file in `examples/`, for Android, iPhone and the iPhone simulator. The short snippets inside the reference texts were not compiled on their own.
+
+**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp. The example app itself on one Android emulator and one iPhone simulator.
+
+**Not tested:** real phones, TalkBack and VoiceOver speaking, the keyboard, landscape, right-to-left languages, tablets, iOS versions before 27, Android 7.
+
+## Run the example
+
+You need the Android SDK, and Xcode for iPhone. Run these in `examples/`:
+
+```bash
+./gradlew :shared:testAndroidHostTest :shared:iosSimulatorArm64Test
+```
+
+```bash
+./gradlew :androidApp:installDebug
+```
+
+```bash
+./run-ios.sh booted
+```
+
+## How it was made
+
+This skill was built with Claude: Claude wrote the text and the code, and an Android developer set the goal. This is a first version: the rules have not had a full human review yet. Facts are marked with how they were checked: run, official documentation, Compose source code, or advice. If you find a mistake, please open an issue.
