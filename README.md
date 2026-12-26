@@ -68,3 +68,7 @@ You need the Android SDK, and Xcode for iPhone. Run these in `examples/`:
 ## How it was made
 
 This skill was built with Claude: Claude wrote the text and the code, and an Android developer set the goal. This is a first version: the rules have not had a full human review yet. Facts are marked with how they were checked: run, official documentation, Compose source code, or advice. If you find a mistake, please open an issue.
+
+## Licence
+
+[MIT](LICENSE). The Gradle wrapper files in `examples/` (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) belong to Gradle and use the Apache License 2.0.
