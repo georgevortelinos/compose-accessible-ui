@@ -5,7 +5,7 @@ description: Design, build, review and test Compose Multiplatform screens (Andro
 
 # Compose UI that works at the largest text
 
-Two problems usually come together: the screen looks like every other Material app, and it falls apart when someone turns the text size up. Solve them together. A screen with one clear idea and little on it is easier to enlarge than a crowded one.
+Two problems usually come together: the screen looks like every other Material app, and it falls apart when someone turns the text size up. Solve them together. A screen with one clear idea is easier to enlarge than a crowded one. Large text is no reason for a careful, empty page: a rich picture and large text fit on the same screen when the page scrolls.
 
 The rule behind everything here: **text starts at a normal size, grows as far as the phone's setting goes, and the layout gives way, not the text.** People who choose the largest size cannot read the screen otherwise, so capping it, or showing "…", takes the app away from them.
 
@@ -16,7 +16,7 @@ The rule behind everything here: **text starts at a normal size, grows as far as
 3. **Set the theme**: colours, five or so text styles, spacing. See `references/theme.md`.
 4. **Build the screen** so that it can change shape. See `references/layout.md`.
 5. **Test it at the largest text on both platforms**, on a narrow phone, in the longest language. See `references/testing.md`.
-6. **Draw it, look at it, change it.** Tests find cut-off text, not ugly screens. `Pictures.kt` makes pictures in seconds; ask the five questions in `references/design-direction.md`, then look once on both platforms.
+6. **Draw it, look at it, change it.** Tests find cut-off text, not ugly screens. `Pictures.kt` makes pictures in seconds; ask the six questions in `references/design-direction.md`, then look once on both platforms.
 
 For a small fix, go straight to the step it belongs to. For a review, use the checklist below and report what a person would notice ("the price disappears at the largest text"), with the file and line.
 
@@ -34,7 +34,8 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 ## Rules for a screen
 
 - The largest text is what people came for, not the name of the page.
-- One idea, one thing to remember. Everything else stays quiet.
+- One idea, one thing to remember. The rest supports it, and may be warm and detailed.
+- When the page is about a thing, show that very thing in its present state, whole, and let the picture tell something. A cropped shape in a corner is only decoration.
 - One main action, in one filled button. Others are quieter.
 - The main button is pinned while there is room. When text is so large that it would cover the page, it follows the content (`ActionScreen.kt`).
 - Everything scrolls, also screens that fit today.
@@ -53,7 +54,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - [ ] Landscape or keyboard open: the field with its label and error is visible, and the main button can be reached
 - [ ] Contrast: 4.5 for text, 3 for borders and icons that carry meaning, in light and dark
 - [ ] Pressable things are at least 48 dp high and wide as people see them; 56 dp for older people
-- [ ] Pictures looked at, light and dark: one thing is clearly first, and nothing is left that nobody would miss
+- [ ] Pictures looked at, light and dark: one thing is clearly first, the picture tells something, and it is the page of this app and no other
 - [ ] Headings marked, decoration silent, rows read as one item, state is spoken
 - [ ] What was run and what was not is told to the person. Tests do not replace TalkBack and VoiceOver on a real phone
 
@@ -70,6 +71,6 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 | `references/android-ios.md` | Insets, keyboard, back, other platform differences |
 | `references/testing.md` | UI tests for large text |
 
-`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names instead of copying the library look.
+`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names. Do not copy the library look or the way its pages are built.
 
 Facts in the references are marked: **[ran]** seen in this project's tests or on a simulator, **[docs]** in official documentation, **[source]** read in the Compose 1.13.0 source, **[advice]** a judgement. They were checked with Compose Multiplatform 1.13.0. With another version, check again those marked [ran] or [source].
