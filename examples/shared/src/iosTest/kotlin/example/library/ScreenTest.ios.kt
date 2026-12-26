@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import example.library.theme.LibraryTheme
 import example.library.theme.LibraryTypography
@@ -23,10 +24,15 @@ import platform.UIKit.UITraitCollection
 actual abstract class ScreenTest actual constructor() {
     private var setting = UIContentSizeCategoryLarge
     private var composeScale = 1f
+    private var size = DpSize(320.dp, 568.dp)
 
     actual fun useLargestText() {
         setting = UIContentSizeCategoryAccessibilityExtraExtraExtraLarge
         composeScale = 1.8f
+    }
+
+    actual fun useLandscape() {
+        size = DpSize(568.dp, 320.dp)
     }
 
     @Composable
@@ -34,7 +40,7 @@ actual abstract class ScreenTest actual constructor() {
         val traits = UITraitCollection.traitCollectionWithPreferredContentSizeCategory(setting)
         CompositionLocalProvider(LocalDensity provides Density(1f, composeScale)) {
             LibraryTheme(colors, LibraryTypography.sizedLikeIos(traits, composeScale)) {
-                Box(Modifier.size(320.dp, 568.dp)) { content() }
+                Box(Modifier.size(size)) { content() }
             }
         }
     }

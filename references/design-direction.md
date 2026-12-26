@@ -13,7 +13,7 @@ A generic screen is one where no decision was made: default colours, everything 
 
 The example app wrote: *Library visitors who want to borrow a book. A library poster. One flat marigold field per screen. No cards, no shadows, no second accent colour.*
 
-If the person has not chosen a look, offer two or three directions that really differ, in words or a quick drawing, and let them pick. Do not build all of them.
+If the person has not chosen a look, offer two or three directions that really differ, in words or a quick drawing, and let them pick. Do not build all of them. If nobody can be asked, choose one, keep it in the theme so that it is easy to change, and say in the summary that it was your choice.
 
 ## Turn it into decisions
 

@@ -6,12 +6,21 @@ Write the tests once in `commonTest`. They run on the iPhone simulator, and on A
 ./gradlew :shared:testAndroidHostTest :shared:iosSimulatorArm64Test
 ```
 
+## Dependencies
+
+| Source set | Libraries |
+|---|---|
+| `commonTest` | `kotlin("test")`, `org.jetbrains.compose.ui:ui-test` |
+| `androidHostTest` | `androidx.compose.ui:ui-test-manifest`, `org.robolectric:robolectric` |
+
+The Android part also needs `withHostTest { isIncludeAndroidResources = true }`. See `examples/shared/build.gradle.kts`.
+
 ## Copy these
 
 | File | What it does |
 |---|---|
 | `commonTest/…/TextChecks.kt` | `assertTextIsReadable()` and `assertPressablesAreAtLeast()` |
-| `commonTest/…/ScreenTest.kt` with its Android and iOS parts | `useLargestText()` on each platform |
+| `commonTest/…/ScreenTest.kt` with its Android and iOS parts | `useLargestText()` and `useLandscape()` on each platform. Put your own theme here |
 | `commonTest/…/TextChecksTest.kt` | Proves that each check finds its mistake |
 
 A screen test is then short:
@@ -26,9 +35,11 @@ fun greekIsReadableAtTheLargestSize() {
 
 `assertTextIsReadable` scrolls to every text and reports text that is cut off, ends in dots, has a word cut in two, lies outside the screen, is hidden by a parent, or overlaps another text.
 
+The example passes its words into the page as a value, so a shared test can show both languages. An app with string resources needs another way, for example a page that takes its texts as a parameter, or `RuntimeEnvironment.setQualifiers("+el")` in tests that run only on Android. **[advice]**, not in the example.
+
 ## Which cases
 
-For each screen: default text in one language, largest text in every language, and the main task done at the largest text (scroll to the button, press it, see the result). Use 320 x 568 dp. Add the state with an error and the state with the longest real data: names and addresses break layouts more often than labels.
+For each screen: default text in one language, largest text in every language, and the main task done at the largest text (scroll to the button, press it, see the result), once upright and once in landscape. Use 320 x 568 dp. Add the state with an error and the state with the longest real data: names and addresses break layouts more often than labels.
 
 ## Traps **[ran]**, except where marked
 

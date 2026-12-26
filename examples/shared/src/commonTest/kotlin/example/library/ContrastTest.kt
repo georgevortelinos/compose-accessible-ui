@@ -21,6 +21,11 @@ class ContrastTest {
             "main button" to contrast(onPrimary, primary),
             "news" to contrast(primary, background),
             "error" to contrast(error, background),
+            "menus and dialogs" to contrast(onSurface, surfaceContainerHigh),
+            "quiet text on them" to contrast(onSurfaceVariant, surfaceContainerHighest),
+            "selected chip" to contrast(onSecondaryContainer, secondaryContainer),
+            "snackbar" to contrast(inverseOnSurface, inverseSurface),
+            "snackbar button" to contrast(inversePrimary, inverseSurface),
         )
         val shapes = mapOf("border" to contrast(outline, background))
         assertTrue(text.values.all { it >= 4.5f }, "Text needs 4.5: $text")

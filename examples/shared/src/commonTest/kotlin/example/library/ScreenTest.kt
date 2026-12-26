@@ -9,6 +9,9 @@ expect abstract class ScreenTest() {
     /** Sets the largest text size of the phone. Call it before `runComposeUiTest`. */
     fun useLargestText()
 
+    /** Turns the phone on its side. Call it before `runComposeUiTest`. */
+    fun useLandscape()
+
     /** [content] in the app's theme, with the text size that this phone would give it. */
     @Composable
     fun Phone(colors: ColorScheme, content: @Composable () -> Unit)

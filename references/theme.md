@@ -4,7 +4,7 @@ Example: `examples/shared/src/commonMain/kotlin/example/library/theme/LibraryThe
 
 ## Colours
 
-- Set every colour role that the screens and Material's own components use, in light and dark. A role that is left out keeps Material's default, which is where stray purple comes from. **[ran]**
+- Set every colour role that Material's components may use, in light and dark. A role that is left out keeps Material's default, which is where stray purple comes from. **[ran]** People often forget `secondaryContainer` (selected chips and tabs), `surfaceContainerLow` to `surfaceContainerHighest` (cards, menus, dialogs, bars), `inverseSurface` (snackbars) and `outlineVariant` (dividers). `LibraryTheme.kt` has the full list.
 - Use roles by meaning in screens (`primary`, `onSurfaceVariant`), never a hex value.
 - Dark is its own palette, not the light one inverted. A strong colour on white is often too dark on black, so `primary` becomes a lighter tone. **[advice]**
 - `onSurfaceVariant` is for less important text and still needs 4.5 contrast.

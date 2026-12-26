@@ -22,6 +22,8 @@ import org.robolectric.annotation.GraphicsMode
 actual abstract class ScreenTest actual constructor() {
     actual fun useLargestText() = RuntimeEnvironment.setFontScale(2f)
 
+    actual fun useLandscape() = RuntimeEnvironment.setQualifiers("+w568dp-h320dp-land")
+
     @Composable
     actual fun Phone(colors: ColorScheme, content: @Composable () -> Unit) =
         LibraryTheme(colors) { Box(Modifier.fillMaxSize()) { content() } }

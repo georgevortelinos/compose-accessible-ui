@@ -38,6 +38,28 @@ class BookPageTest : ScreenTest() {
     }
 
     @Test
+    fun aPersonCanReadAndBorrowInLandscapeAtTheLargestSize() {
+        useLargestText()
+        useLandscape()
+        test({ BookPage(GreekBook) {} }) {
+            assertTextIsReadable()
+            onNodeWithText(GreekBook.borrow).performScrollTo().assertIsDisplayed().performClick()
+            onNodeWithText(GreekBook.borrowed).performScrollTo().assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun atTheLargestSizeTheMainButtonComesBeforeTheOther() {
+        useLargestText()
+        useLandscape()
+        test({ BookPage(EnglishBook) {} }) {
+            val main = onNodeWithText(EnglishBook.borrow).fetchSemanticsNode().positionInRoot.y
+            val other = onNodeWithText(EnglishBook.sample).fetchSemanticsNode().positionInRoot.y
+            assertTrue(main < other)
+        }
+    }
+
+    @Test
     fun theMainButtonIsVisibleAtOnceAtTheDefaultSize() =
         test({ BookPage(EnglishBook) {} }) { onNodeWithText(EnglishBook.borrow).assertIsDisplayed() }
 

@@ -35,9 +35,19 @@ Copy this folder to `~/.claude/skills/compose-accessible-ui` for all your projec
 
 **Compiled:** every Kotlin file in `examples/`, for Android, iPhone and the iPhone simulator. The short snippets inside the reference texts were not compiled on their own.
 
-**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp. The example app itself on one Android emulator and one iPhone simulator.
+**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp, and in landscape at the largest text. The example app itself on one Android emulator and one iPhone simulator.
 
-**Not tested:** real phones, TalkBack and VoiceOver speaking, the keyboard, landscape, right-to-left languages, tablets, iOS versions before 27, Android 7.
+**Not tested:** real phones, TalkBack and VoiceOver speaking, the keyboard, right-to-left languages, tablets, iOS versions before 27, Android 7.
+
+## Does it help?
+
+One small trial, not a proof. Two fresh Claude agents built the same new screen for another app, one with the skill and one without.
+
+- Both screens scrolled, kept all content and had their own look.
+- With the skill, the code compiled and all its tests passed at the first try, on both platforms. Text on iPhone grew as far as in Apple's own apps.
+- Without it, the code compiled, but three of its own tests failed on iPhone. These were false alarms from `hasVisualOverflow`, which the skill warns about. Its text stopped at 1.8 times on iPhone, and a long Greek surname was cut in two at the largest text. The screen made with the skill kept the same name whole.
+
+In a separate check, an agent that saw only skill descriptions chose this skill correctly for 18 of 18 requests (`evals/trigger-queries.json`). The description was made a little clearer afterwards. The usual automatic trigger test was not run.
 
 ## Run the example
 

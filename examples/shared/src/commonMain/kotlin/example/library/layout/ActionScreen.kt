@@ -38,12 +38,15 @@ private const val LINES_TO_PIN = 20
  * with the keyboard open, a pinned button would cover most of the screen, so it then comes
  * after the content instead.
  *
+ * @param afterAction less important actions. They come after the main one when it is not pinned, so
+ *   that nobody has to scroll past them.
  * @param name what TalkBack says when the screen opens. VoiceOver does not use it (1.13.0).
  */
 @Composable
 fun ActionScreen(
     name: String,
     action: @Composable () -> Unit,
+    afterAction: @Composable ColumnScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
@@ -72,6 +75,7 @@ fun ActionScreen(
                 ) {
                     content()
                     if (!pinned) action()
+                    afterAction()
                 }
                 if (pinned) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)

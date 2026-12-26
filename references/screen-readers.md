@@ -21,6 +21,8 @@ Material components already say what they are. Add only what is missing.
 
 Write descriptions in string resources, so that they are translated.
 
+A message such as "Borrowed" appears when the action has worked, not when the button is pressed. If it fails, say what happened and what to do in the same place. Do not write "just now" on a text that stays.
+
 ### iPhone differences **[source]**
 
 - `LiveRegionMode.Assertive` behaves like `Polite`. Do not depend on interrupting.

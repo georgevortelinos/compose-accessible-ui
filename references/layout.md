@@ -19,7 +19,7 @@ A limit such as `fontScale > 1.3f` is wrong for German at normal size, for a nar
 `ActionScreen` pins the button to the bottom while the page is at least 20 times as high as the button's text. Otherwise the button comes after the content. A pinned button at the largest iPhone text, with the keyboard open, would leave almost nothing of the page.
 
 - The limit of 20 is **[advice]**. Look at your own screen and change it.
-- The button that comes last must be easy to find: keep the page short, and do not put other filled buttons before it.
+- When the button is not pinned, less important actions come after it (`afterAction`), so that nobody scrolls past them to do the main task. Keep the page short.
 - Put the message about the result next to the button.
 - Bars, snackbars and dialogs have the same problem. A bottom bar with five labels does not work at the largest text; consider fewer destinations or a menu page. Dialogs need content that scrolls, or should be a full page.
 
@@ -28,9 +28,18 @@ A limit such as `fontScale > 1.3f` is wrong for German at normal size, for a nar
 At the largest text a single word can be wider than the screen. Compose then breaks it anywhere, as "Bibliothe" and "k", without a hyphen.
 
 - `WholeWords` is a `TextAutoSize` that keeps the wanted size and goes lower only when the longest word does not fit. Use it for all text whose words must stay whole.
+- It stops at 14 sp, and a word that is still too long is then cut. That takes a word of about 20 letters on a narrow iPhone. Use a shorter word if it is yours. For names there is no better answer than the cut. **[advice]**
 - `TextAutoSize.StepBased` is not made for this. It fills the box, so it also shrinks text that could simply wrap.
 - `Hyphens.Auto` with `LineBreak.Paragraph` can help with long paragraphs on Android. The iOS text code of 1.13.0 does not use `Hyphens`. **[source]** So do not count on it in shared code.
 - A text with `autoSize` may be measured several times. In long lists, use it only for titles.
+
+## Numbers and units
+
+Put a no-break space (`\u00A0`) between a number and its unit, as in "24 m²" or "85 €". Large text wraps often, and a lone "€" on the next line is confusing.
+
+## Coloured areas up to the edge
+
+`ActionScreen` keeps everything inside the screen edge. For a coloured header that reaches the edges, give the colour the full width and the text inside it the insets and the screen edge. Then check that the status bar's icons can be read on that colour, in light and dark. **[advice]**, not in the example.
 
 ## Languages
 

@@ -57,6 +57,7 @@ fun BookPage(text: BookText, onBack: () -> Unit) {
                 MainButton(text.borrow) { borrowed = true }
             }
         },
+        afterAction = { SecondButton(text.sample) {} },
     ) {
         BackButton(text.back, onBack)
         Cover()
@@ -69,7 +70,6 @@ fun BookPage(text: BookText, onBack: () -> Unit) {
         }
         Words(text.about, MaterialTheme.typography.bodyLarge)
         Tick(text.remember, remembered) { remembered = it }
-        SecondButton(text.sample) {}
     }
 }
 
