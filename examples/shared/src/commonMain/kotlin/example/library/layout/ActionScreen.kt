@@ -1,5 +1,6 @@
 package example.library.layout
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -43,6 +45,7 @@ private const val LINES_TO_PIN = 20
  *
  * @param afterAction less important actions. They come after the main one when it is not pinned, so
  *   that nobody has to scroll past them.
+ * @param field the coloured top of the page. It goes to the edges and up behind the clock.
  * @param name what TalkBack says when the screen opens. VoiceOver does not use it (1.13.0).
  */
 @Composable
@@ -50,6 +53,7 @@ fun ActionScreen(
     name: String,
     action: @Composable () -> Unit,
     afterAction: @Composable ColumnScope.() -> Unit = {},
+    field: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val focus = LocalFocusManager.current
@@ -67,29 +71,55 @@ fun ActionScreen(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
             .imePadding()
         val belowLastItem = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+        if (field != null) StripBehindClock()
         BoxWithConstraints(aroundPage, Alignment.TopCenter) {
             val line = with(LocalDensity.current) {
                 MaterialTheme.typography.labelLarge.fontSize.toDp()
             }
             val pinned = maxHeight >= line * LINES_TO_PIN
-            Column(Modifier.widthIn(max = Space.contentWidth).fillMaxSize()) {
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .then(if (pinned) Modifier else belowLastItem)
-                        .padding(Space.screenEdge),
-                    Arrangement.spacedBy(Space.medium),
+                        .then(if (pinned) Modifier else belowLastItem),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    content()
-                    if (!pinned) action()
-                    afterAction()
+                    if (field != null) Field(field)
+                    Column(readableWidth.padding(Space.screenEdge), Arrangement.spacedBy(Space.medium)) {
+                        content()
+                        if (!pinned) action()
+                        afterAction()
+                    }
                 }
                 if (pinned) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-                    Box(belowLastItem.fillMaxWidth().padding(Space.screenEdge, Space.small)) { action() }
+                    Box(belowLastItem.then(readableWidth).padding(Space.screenEdge, Space.small)) { action() }
                 }
             }
         }
+    }
+}
+
+private val readableWidth = Modifier.widthIn(max = Space.contentWidth).fillMaxWidth()
+
+/** The colour is as wide as the screen, its text only as wide as the rest of the page. */
+@Composable
+private fun Field(content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(Modifier.fillMaxWidth(), color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
+        Box(contentAlignment = Alignment.TopCenter) {
+            Column(readableWidth.padding(Space.screenEdge), Arrangement.spacedBy(Space.medium), content = content)
+        }
+    }
+}
+
+/** Stays while the page scrolls, so that text never runs through the clock. */
+@Composable
+private fun StripBehindClock() {
+    // Surface makes its direct children as large as itself, so the strip needs a box around it.
+    Box {
+        val top = Modifier.windowInsetsTopHeight(WindowInsets.safeDrawing)
+        Box(top.fillMaxWidth().background(MaterialTheme.colorScheme.primaryContainer))
     }
 }

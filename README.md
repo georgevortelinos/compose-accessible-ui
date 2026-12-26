@@ -4,19 +4,23 @@ A skill for [Claude](https://claude.com/claude-code) about one thing: Compose Mu
 
 ![The same screen before and after, at normal and at the largest text size](images/before-after.png)
 
-> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design, screen readers and motion is shorter, and has been tried on only a few example screens. Not covered yet: lists, dialogs, navigation bars, tablets and right-to-left languages.
+> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design is a judgement, shown on a few example screens. The parts about screen readers and motion are shorter. Not covered yet: lists, dialogs, navigation bars, tablets and right-to-left languages.
 
 ## What it does
 
 With this skill, Claude
 
-- chooses a visual direction before writing code, so that the app does not look like a Material sample
+- chooses a visual direction before writing code, offers real alternatives, then draws the page and looks at it, so that the app does not look like a Material sample
 - sets up a Material 3 theme for light and dark, with normal text that grows with the phone's setting and is never capped
 - builds layouts that change when text is large: columns go below each other, pages scroll, the main button stays reachable, words stay whole
 - builds forms where the question, the error and the answer stay visible above the keyboard
 - takes care of TalkBack, VoiceOver, touch size, contrast and reduced motion
 - knows where Android and iPhone differ. For example, Compose 1.13.0 enlarges text on iPhone at most 1.8 times, much less than iPhone's own apps
 - writes UI tests that find text that is cut off, split or overlapping
+
+One page in three directions, with the same words and the same tests:
+
+![Three looks of one page, at normal and at the largest text size](images/looks.png)
 
 ![A form at normal text, and at the largest text with the keyboard open](images/form.png)
 
@@ -40,19 +44,19 @@ Copy this folder to `~/.claude/skills/compose-accessible-ui` for all your projec
 
 **Compiled:** every Kotlin file in `examples/`, for Android, iPhone and the iPhone simulator. The short snippets inside the reference texts were not compiled on their own.
 
-**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp, and in landscape at the largest text. The example app itself on one Android emulator and one iPhone simulator, the form also with the on-screen keyboard at the largest text.
+**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp, and in landscape at the largest text. The example app itself on one Android emulator and one iPhone simulator, the form also with the on-screen keyboard at the largest text, the three looks also in dark and in Greek.
 
 **Not tested:** real phones, TalkBack and VoiceOver speaking, saved names and passwords in forms, right-to-left languages, tablets, iOS versions before 27, Android 7.
 
 ## Does it help?
 
-One small trial, not a proof, done before the part about forms was added. Two fresh Claude agents built the same new screen for another app, one with the skill and one without.
+One small trial, not a proof, done before the parts about forms and the longer part about design were added. Two fresh Claude agents built the same new screen for another app, one with the skill and one without.
 
 - Both screens scrolled, kept all content and had their own look.
 - With the skill, the code compiled and all its tests passed at the first try, on both platforms. Text on iPhone grew as far as in Apple's own apps.
 - Without it, the code compiled, but three of its own tests failed on iPhone. These were false alarms from `hasVisualOverflow`, which the skill warns about. Its text stopped at 1.8 times on iPhone, and a long Greek surname was cut in two at the largest text. The screen made with the skill kept the same name whole.
 
-In a separate check, an agent that saw only skill descriptions chose this skill correctly for 18 of 18 requests (`evals/trigger-queries.json`). The description was changed a little and two requests were added afterwards; this was not checked again. The usual automatic trigger test was not run.
+In a separate check, an agent that saw only skill descriptions chose this skill correctly for 18 of 18 requests (`evals/trigger-queries.json`). The description was changed a little and three requests were added afterwards; this was not checked again. The usual automatic trigger test was not run.
 
 ## Run the example
 
@@ -70,10 +74,16 @@ You need the Android SDK, and Xcode for iPhone. Run these in `examples/`:
 ./run-ios.sh booted
 ```
 
-For the form, use `./run-ios.sh booted form`, or on Android:
+Other pages are `bookbefore`, `card` (the form), `poster`, `slip` and `shelf`: `./run-ios.sh booted card`, or on Android:
 
 ```bash
-adb shell am start -n example.library/.android.MainActivity --ez form true
+adb shell am start -n example.library/.android.MainActivity --es page card
+```
+
+To draw the pages into `shared/build/pictures`, without a phone:
+
+```bash
+./gradlew :shared:testAndroidHostTest --tests '*Pictures'
 ```
 
 ## How it was made

@@ -21,6 +21,7 @@ The Android part also needs `withHostTest { isIncludeAndroidResources = true }`.
 |---|---|
 | `commonTest/…/TextChecks.kt` | `assertTextIsReadable()` and `assertPressablesAreAtLeast()` |
 | `commonTest/…/ScreenTest.kt` with its Android and iOS parts | `useLargestText()` and `useLandscape()` on each platform. Put your own theme here |
+| `androidHostTest/…/Pictures.kt` | Draws the pages at both sizes, light and dark, into `shared/build/pictures` |
 | `commonTest/…/TextChecksTest.kt` | Proves that each check finds its mistake |
 
 A screen test is then short:
@@ -47,11 +48,13 @@ For each screen: default text in one language, largest text in every language, a
 - **`DeviceConfigurationOverride.FontScale` and `ForcedSize` throw on iOS** **[source]**. Set the scale with Robolectric on Android and with `LocalDensity` on iOS.
 - **Robolectric needs `@GraphicsMode(NATIVE)` and Android 8 (26) or newer.** On 24, text is not measured with real fonts: a word that was cut in two was not found, and the test passed.
 - **iOS tests have no view controller.** `LocalUIViewController` is missing, so give the theme its text styles directly, as `ScreenTest.ios.kt` does.
+- **Tests have no clock and no home indicator.** Mistakes with insets are not found. A coloured strip in the wrong place passed every test and was seen on the phone.
+- **`captureToImage` with Robolectric gave empty pictures** when other tests had run before in the same process. `Pictures.kt` draws the view into a bitmap instead, and fails if a picture is empty.
 - **A check that never failed proves nothing.** Break the screen once and see the test fail.
 
 ## What tests cannot say
 
-- Whether it looks good. Take a picture at the default and the largest size on both platforms and look at it.
+- Whether it looks good. Draw the pages with `Pictures.kt` and look at them, then once on both platforms. The questions to ask are in `design-direction.md`.
 - Whether it makes sense when spoken. Turn on TalkBack and VoiceOver and do the main task without looking.
 - Whether it is quick enough and the keyboard behaves. Use a real phone, not the newest one.
 

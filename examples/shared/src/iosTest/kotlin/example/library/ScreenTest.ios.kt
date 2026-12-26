@@ -2,7 +2,6 @@ package example.library
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -11,7 +10,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import example.library.theme.LibraryTheme
-import example.library.theme.LibraryTypography
+import example.library.theme.Look
 import example.library.theme.sizedLikeIos
 import platform.UIKit.UIContentSizeCategoryAccessibilityExtraExtraExtraLarge
 import platform.UIKit.UIContentSizeCategoryLarge
@@ -36,10 +35,10 @@ actual abstract class ScreenTest actual constructor() {
     }
 
     @Composable
-    actual fun Phone(colors: ColorScheme, content: @Composable () -> Unit) {
+    actual fun Phone(look: Look, dark: Boolean, content: @Composable () -> Unit) {
         val traits = UITraitCollection.traitCollectionWithPreferredContentSizeCategory(setting)
         CompositionLocalProvider(LocalDensity provides Density(1f, composeScale)) {
-            LibraryTheme(colors, LibraryTypography.sizedLikeIos(traits, composeScale)) {
+            LibraryTheme(look, dark, look.typography.sizedLikeIos(traits, composeScale)) {
                 Box(Modifier.size(size)) { content() }
             }
         }

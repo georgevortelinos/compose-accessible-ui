@@ -11,12 +11,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // adb shell am start -n example.library/.android.MainActivity --ez form true
-        val page = when {
-            intent.getBooleanExtra("form", false) -> ExamplePage.Card
-            intent.getBooleanExtra("before", false) -> ExamplePage.BookBefore
-            else -> ExamplePage.Book
-        }
+        // adb shell am start -n example.library/.android.MainActivity --es page card
+        val page = ExamplePage.named(intent.getStringExtra("page"))
         val greek = intent.getBooleanExtra("greek", false)
         setContent { LibraryApp(page, greek, onBack = ::finish) }
     }

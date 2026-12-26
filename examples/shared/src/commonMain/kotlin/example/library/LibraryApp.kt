@@ -1,11 +1,22 @@
 package example.library
 
 import androidx.compose.runtime.Composable
+import example.library.looks.Direction
+import example.library.looks.EnglishLoans
+import example.library.looks.GreekLoans
+import example.library.looks.LoansPage
 import example.library.theme.LibraryTheme
 
-enum class ExamplePage { Book, BookBefore, Card }
+/** [BookBefore] is the wrong version, to compare. The last three are one page in three looks. */
+enum class ExamplePage {
+    Book, BookBefore, Card, Poster, Slip, Shelf;
 
-/** Shows one of the example pages. [ExamplePage.BookBefore] is the wrong version, to compare. */
+    companion object {
+        /** The page called [name], in small or large letters, or the book page. */
+        fun named(name: String?) = entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: Book
+    }
+}
+
 @Composable
 fun LibraryApp(page: ExamplePage, greek: Boolean, onBack: () -> Unit) {
     val book = if (greek) GreekBook else EnglishBook
@@ -13,5 +24,12 @@ fun LibraryApp(page: ExamplePage, greek: Boolean, onBack: () -> Unit) {
         ExamplePage.BookBefore -> BookPageBefore(book)
         ExamplePage.Book -> LibraryTheme { BookPage(book, onBack) }
         ExamplePage.Card -> LibraryTheme { CardPage(if (greek) GreekCard else EnglishCard, onBack) }
+        ExamplePage.Poster -> Loans(Direction.PosterLook, greek)
+        ExamplePage.Slip -> Loans(Direction.SlipLook, greek)
+        ExamplePage.Shelf -> Loans(Direction.ShelfLook, greek)
     }
 }
+
+@Composable
+private fun Loans(direction: Direction, greek: Boolean) =
+    LibraryTheme(direction.look) { LoansPage(direction, if (greek) GreekLoans else EnglishLoans) }

@@ -2,10 +2,10 @@ package example.library
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import example.library.theme.LibraryTheme
+import example.library.theme.Look
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -25,6 +25,6 @@ actual abstract class ScreenTest actual constructor() {
     actual fun useLandscape() = RuntimeEnvironment.setQualifiers("+w568dp-h320dp-land")
 
     @Composable
-    actual fun Phone(colors: ColorScheme, content: @Composable () -> Unit) =
-        LibraryTheme(colors) { Box(Modifier.fillMaxSize()) { content() } }
+    actual fun Phone(look: Look, dark: Boolean, content: @Composable () -> Unit) =
+        LibraryTheme(look, dark) { Box(Modifier.fillMaxSize()) { content() } }
 }

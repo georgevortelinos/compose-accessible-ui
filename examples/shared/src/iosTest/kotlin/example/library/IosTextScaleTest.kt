@@ -1,7 +1,7 @@
 package example.library
 
 import androidx.compose.ui.text.TextStyle
-import example.library.theme.LibraryTypography
+import example.library.theme.Poster
 import example.library.theme.sizedLikeIos
 import platform.UIKit.UIContentSizeCategoryAccessibilityExtraExtraExtraLarge
 import platform.UIKit.UIContentSizeCategoryLarge
@@ -14,7 +14,7 @@ import kotlin.test.assertEquals
 class IosTextScaleTest {
     private fun sizes(setting: String?, composeScale: Float): List<Int> {
         val traits = UITraitCollection.traitCollectionWithPreferredContentSizeCategory(setting!!)
-        val typography = LibraryTypography.sizedLikeIos(traits, composeScale)
+        val typography = Poster.typography.sizedLikeIos(traits, composeScale)
         fun TextStyle.onScreen() = (fontSize.value * composeScale).roundToInt()
         return listOf(typography.bodyLarge.onScreen(), typography.headlineLarge.onScreen())
     }

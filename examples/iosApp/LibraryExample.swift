@@ -15,8 +15,8 @@ struct LibraryScreen: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
         let options = ProcessInfo.processInfo.arguments
         return MainViewControllerKt.mainViewController(
-            before: options.contains("before"),
-            form: options.contains("form"),
+            // The first word names the page: see ExamplePage.
+            page: options.dropFirst().first,
             greek: options.contains("greek")
         )
     }

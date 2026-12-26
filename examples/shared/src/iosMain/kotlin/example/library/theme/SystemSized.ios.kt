@@ -33,10 +33,12 @@ internal fun Typography.sizedLikeIos(traits: UITraitCollection, fontScale: Float
         return copy(fontSize = (size / fontScale).sp)
     }
     return copy(
+        displayLarge = displayLarge.like(UIFontTextStyleLargeTitle),
         headlineLarge = headlineLarge.like(UIFontTextStyleLargeTitle),
         titleLarge = titleLarge.like(UIFontTextStyleTitle2),
         bodyLarge = bodyLarge.like(UIFontTextStyleBody),
         labelLarge = labelLarge.like(UIFontTextStyleBody),
         bodyMedium = bodyMedium.like(UIFontTextStyleBody),
+        bodySmall = bodySmall.like(UIFontTextStyleBody),
     )
 }

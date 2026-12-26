@@ -1,37 +1,112 @@
 # Choosing a direction
 
-All of this is **[advice]**.
+A generic screen is one where nobody decided anything: default colours, a card around every group, all text about the same size, two buttons of equal weight. Decide first. Each later choice then has an answer.
 
-A generic screen is one where no decision was made: default colours, everything in cards, every text about the same size, two buttons of equal weight. Decide before coding, because each later choice then has an answer.
+All of this is **[advice]**, unless marked. The pictures and the code are in `examples/`: one page, with the same words and the same tests, in three directions.
 
-## Write four lines
+![Poster, slip and shelf, at normal and at the largest text](../images/looks.png)
 
-1. **Who and what.** One sentence: who opens this app, and what they came to do.
-2. **One idea.** A concrete thing from the subject's own world, not an adjective. "A library poster" leads somewhere; "clean and modern" does not.
-3. **One thing to remember.** A block of colour, very large titles, big photos, an unusual edge. One is enough. Everything else stays quiet.
+## 1. Look before you draw
+
+- Read the real content: the longest title, the emptiest list, the text that is always there.
+- Name **the one thing people open this page for**. On the page of borrowed books it is "how long do I still have?", not "my books".
+- If the app already has a look, keep it, and use this page only to make it clearer. A new look needs a yes from the person.
+
+## 2. Write four lines
+
+1. **Who and what.** Who opens this page, and what they came to do.
+2. **One idea.** A concrete thing from the subject's own world, not an adjective. "Clean and modern" leads nowhere.
+3. **One thing to remember.** One is enough. Everything else stays quiet.
 4. **What it will not do.** This stops the look from drifting back to the defaults.
 
-The example app wrote: *Library visitors who want to borrow a book. A library poster. One flat marigold field per screen. No cards, no shadows, no second accent colour.*
+| | Poster | Slip | Shelf |
+|---|---|---|---|
+| Idea | a library poster | the slip in the back of a book | a pile of books |
+| To remember | one flat marigold field up to the edges | the next date, stamped in red | every loan is a book |
+| First thing you see | how long is left | the date | the books |
+| Titles | very heavy, very large | typewriter | serif |
+| Corners | nearly square | square | round button, square books |
+| Will not do | cards, shadows, a second accent | fields of colour, pictures | borders, icons |
 
-If the person has not chosen a look, offer two or three directions that really differ, in words or a quick drawing, and let them pick. Do not build all of them. If nobody can be asked, choose one, keep it in the theme so that it is easy to change, and say in the summary that it was your choice.
+To find ideas, ask what people handled before there was an app: a ticket, a label, a map, a tool, a page of a notebook. Take how it is **ordered** and what it makes large, not its paper texture. An idea is good when it answers questions about layout. The slip says "dates in front, one line each"; the pile says "the next one is on top".
 
-## Turn it into decisions
+**These three are examples, not a menu.** A travel app in marigold with heavy type is a copy.
 
-- **Colour:** one strong colour for actions, one for the memorable thing, one near-black, one near-white. Take them from the subject.
-- **Type:** the difference between title and body does most of the work. Use size and weight, not five greys. System fonts are fine and support every language of the phone. If a brand font is used, check that it has all needed letters, for example Greek with accents.
-- **Shape:** one corner size for everything pressable.
-- **Space:** more between groups than inside them. This replaces most cards and dividers.
-- **Pictures:** real and large, or none. An empty grey box is not a picture.
+## 3. Offer a choice
+
+When the look is open, offer two or three directions and let the person pick. They have to differ in **what comes first and how the page is built**. The same layout in three colours is one direction.
+
+Describe each in two sentences, or draw it: a real Compose page and a picture test (step 6) take little longer than a mock-up, and they show the largest text too. If nobody can be asked, choose one, keep it in the theme so that it is easy to change, and say in the summary that it was your choice.
+
+## 4. Decide in this order
+
+**What is large.** Put the answer people came for in the largest text, not the name of the page. Neighbouring sizes should differ clearly. Use size and weight, not five greys.
+
+**Colour.** Choose about seven: background, text, quieter text, line, action, the field to remember, error. `Palette.toColorScheme()` in `Look.kt` makes all of Material's roles from them.
+
+- Take colours from the subject.
+- The colour for pressing means "press me" and nothing else. Apple also asks not to give one colour two meanings. **[docs]** [HIG, Color](https://developer.apple.com/design/human-interface-guidelines/color)
+- One large area of a strong colour looks decided. The same colour in ten small places looks restless.
+- A light background may have a tint, if the idea asks for one. Cream paper with a serif and an orange-brown accent has itself become a default look.
+
+**Type.** The system's fonts bring every language of the phone. `FontFamily.Serif` and `FontFamily.Monospace` give two more voices without adding a font; both had Greek with accents on an Android emulator and an iPhone simulator. **[ran]** Use them for titles and keep body text in the normal font. A brand font belongs in `composeResources/font` **[docs]** [resources](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html). Check its letters in every language of the app first: missing ones come from another font, and a title then looks broken.
+
+**Order and space.** Start everything at one left edge. More room between groups than inside them replaces most cards and dividers. Do not make every gap the same.
+
+**Shape.** One corner size for what can be pressed. Other things get their shape from the idea.
+
+**Pictures.** Real and large, or none. An empty grey box is not a picture, and an icon before every line is not decoration. A few flat shapes on a `Canvas` can be enough (`Cover` in `BookPage.kt`).
+
+**Words.** "Keep them longer" is part of the design. "Submit" is not.
+
+## 5. Make it survive
+
+- **Draw the largest size at the same time.** The idea has to live in things that can grow: a field of colour, a line, a frame, an order. Small labels, dense rows and text over a photo do not survive. The books simply become thicker.
+- **The first screenful** at the largest size shows what the page is about, not only a picture.
+- **Rows of a list change together.** If each row decides for itself, dates stand beside some titles and above others. Measure the widest one and give it to all rows (`BesideOrBelow.kt`). **[ran]**
+- **Dark is a second drawing of the idea.** The marigold field became dark blue with marigold letters; darkened marigold was a muddy brown. Pictures and book covers keep their colours.
+- **Colour at the top goes up behind the clock**, and stays there while the page scrolls (`field` in `ActionScreen.kt`). The clock is dark in the light theme and light in the dark theme, so the colour must fit it.
+- **iPhone's font is wider.** A large line that fitted on Android broke in two on iPhone at the same size. **[ran]** Leave about a tenth of the width free.
+
+## 6. Look at it
+
+Tests cannot see an ugly page. `Pictures.kt` draws every page at normal and largest text, in light and dark, in a few seconds and without a phone:
+
+```bash
+./gradlew :shared:testAndroidHostTest --tests '*Pictures'
+```
+
+The pictures have Android's fonts and no clock or home indicator. **Look once on both platforms as well**: here, a coloured strip in the middle of the page showed up only there. **[ran]**
+
+Open the pictures and ask:
+
+1. **From far away**, or with half-closed eyes: is one thing clearly first? Is it what people came for?
+2. **Without the words**: can you still tell what kind of app it is?
+3. **Beside a Material sample**: what is different apart from the colour?
+4. **Take something away**: which line, icon, box or colour would nobody miss? Remove it.
+5. **At the largest text**: is it still the same design, or only the same text?
+
+Change one thing, draw again. Two or three rounds are normal.
 
 ## Signs of a default look
 
 - Material's purple, or its lilac tint on cards because some colour roles were not set
 - A card around every group, or cards inside cards
-- A grey icon in front of every line
+- Every row the same: icon, title, grey line, arrow
+- A greeting or the app's name in the largest text
 - Small grey text for things people need to read
 - Gradients, blur or shadows that say nothing
+- Emoji as icons
 - A look copied from the last project
 
-## Large text is part of the design
+If the person wants a plain Material app, that is a decision too. Then do steps 1, 4 and 6, and leave the idea out.
 
-Draw the largest size at the same time as the normal one. Ask what the first screenful shows: it should be the title and what the page is about, not only a picture. Ideas that depend on small text, dense rows or text over a photo rarely survive, so choose another one early.
+## Repairing a page that is "too plain"
+
+Do these in order, and stop when it is good. The first two change the most and touch the least code.
+
+1. Make the one important thing much larger, and the rest calmer.
+2. Remove boxes, icons and lines. Group with space.
+3. Give one large area a colour.
+4. Set the type for titles.
+5. Only then add something new.

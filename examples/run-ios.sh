@@ -1,6 +1,7 @@
 #!/bin/sh
 # Runs the example on a booted iPhone simulator, without an Xcode project.
-# Usage: ./run-ios.sh <simulator id or "booted"> [before|form] [greek]
+# Usage: ./run-ios.sh <simulator id or "booted"> [page] [greek]
+# Pages: book, bookbefore, card, poster, slip, shelf
 set -e
 cd "$(dirname "$0")"
 device="$1"; shift

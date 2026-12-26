@@ -43,14 +43,14 @@ internal fun Words(
 
 /** On iPhone this is the only back button people can see, so it has a word and not only an arrow. */
 @Composable
-internal fun BackButton(text: String, onClick: () -> Unit) {
+internal fun BackButton(text: String, onClick: () -> Unit, color: Color = Color.Unspecified) {
     TextButton(
         onClick = onClick,
         modifier = Modifier.heightIn(min = Space.control),
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(vertical = Space.small),
     ) {
-        Words(text, MaterialTheme.typography.labelLarge)
+        Words(text, MaterialTheme.typography.labelLarge, color = color)
     }
 }
 
