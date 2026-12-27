@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -49,8 +48,10 @@ class CardPageTest : ScreenTest() {
     private fun ComposeUiTest.phone() = field(2)
     private fun ComposeUiTest.password() = field(3)
 
-    private fun SemanticsNodeInteraction.error(): String? =
-        fetchSemanticsNode().config.getOrNull(SemanticsProperties.Error)
+    /** The message under the label, when the field is also marked as wrong for screen readers. */
+    private fun SemanticsNodeInteraction.error(): String? = fetchSemanticsNode().config.let {
+        if (SemanticsProperties.Error in it) it[SemanticsProperties.Text].last().text else null
+    }
 
     /** The button and its message are either pinned, and visible, or somewhere on the page. */
     private fun ComposeUiTest.reach(text: String) = onNodeWithText(text).apply {

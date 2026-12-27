@@ -34,7 +34,7 @@ fun BookPage(text: BookText, onBack: () -> Unit) {
         name = text.title,
         action = {
             Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
-                News(if (borrowed) text.borrowed else text.copies)
+                if (borrowed) News(text.borrowed) else Words(text.copies, MaterialTheme.typography.bodyLarge)
                 MainButton(text.borrow) { borrowed = true }
             }
         },

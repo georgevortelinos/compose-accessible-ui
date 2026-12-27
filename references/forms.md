@@ -19,7 +19,7 @@ The keyboard takes about a third to half of the screen. At the largest text, wha
 - Check when the form is sent, not while someone types the first answer. After that, let the error disappear as soon as the answer is right. **[advice]**
 - Check all fields at once, then move to the first wrong one: `requestFocus()`, then `bringIntoView()` for the whole field. Focus alone only shows the line with the cursor. **[ran]**
 - Say how to repair it: "Write the whole address, for example anna@mail.org", not "Invalid email". Text, not only a red border.
-- `isError = true` makes Material say only its own general message. Add `semantics { error(message) }`; the outer value wins. **[ran]** Compose on iOS does not use `error` **[source]**, so the visible message must be inside the field's label.
+- `isError = true` makes TalkBack say only a general "Error: Invalid input", and VoiceOver nothing. So the message has to be inside the field's label, where both read it. Do not add `semantics { error(message) }` as well: TalkBack then said it twice. **[heard]**, see `screen-readers.md`
 - Keep the button active. A grey button does not say what is missing.
 - Keep the answers and the errors when the phone is turned: `rememberTextFieldState()`, and `rememberSaveable` for the rest. `rememberTextFieldState()` puts a password into the saved state as well. If your app must not do that, use `remember { TextFieldState() }` for it, and people type it again.
 

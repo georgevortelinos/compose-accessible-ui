@@ -22,7 +22,8 @@ The Android part also needs `withHostTest { isIncludeAndroidResources = true }`.
 | `commonTest/…/TextChecks.kt` | `assertTextIsReadable()` and `assertPressablesAreAtLeast()` |
 | `commonTest/…/ScreenTest.kt` with its Android and iOS parts | `useLargestText()` and `useLandscape()` on each platform. Put your own theme here |
 | `androidHostTest/…/Pictures.kt` | Draws the pages at both sizes, light and dark, into `shared/build/pictures` |
-| `commonTest/…/TextChecksTest.kt` | Proves that each check finds its mistake |
+| `commonTest/…/SpokenChecks.kt` | `assertMakesSenseWhenSpoken()`: buttons without a name, with the same name or with a name that is said twice, signs without words, messages that are read too early, a page without a heading |
+| `commonTest/…/TextChecksTest.kt`, `SpokenTest.kt` | Prove that each check finds its mistake |
 
 A screen test is then short:
 
@@ -55,7 +56,7 @@ For each screen: default text in one language, largest text in every language, a
 ## What tests cannot say
 
 - Whether it looks good. Draw the pages with `Pictures.kt` and look at them, then once on both platforms. The questions to ask are in `design-direction.md`.
-- Whether it makes sense when spoken. Turn on TalkBack and VoiceOver and do the main task without looking.
+- Whether it makes sense when spoken. `listen-ios.sh` and `listen-android.py` print what VoiceOver and TalkBack say; see `screen-readers.md`. Then turn them on yourself, on a real phone, and do the main task without looking.
 - Whether it is quick enough and the keyboard behaves. Use a real phone, not the newest one.
 
 ### Set the size by hand

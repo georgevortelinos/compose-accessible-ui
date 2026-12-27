@@ -32,7 +32,8 @@ class Pictures : ScreenTest() {
     private class Page(val name: String, val look: Look, val content: @Composable () -> Unit)
 
     private val pages = Direction.entries.map { Page("$it", it.look) { LoansPage(it, EnglishLoans) } } +
-        Page("Book", Poster) { BookPage(EnglishBook) {} }
+        Page("Book", Poster) { BookPage(EnglishBook) {} } +
+        Page("Wishes", Poster) { WishPage(EnglishWishes) {} }
 
     private fun drawAll(size: String) = runComposeUiTest {
         var page by mutableStateOf(pages.first())

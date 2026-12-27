@@ -10,6 +10,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -22,7 +23,7 @@ internal fun PosterField(text: LoansText, onOpen: (Loan) -> Unit) {
     val first = text.loans.first()
     Words(text.title, MaterialTheme.typography.labelLarge, Modifier.semantics { heading() })
     Column(
-        Modifier.fillMaxWidth().clickable { onOpen(first) },
+        Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(first) },
         Arrangement.spacedBy(Space.medium),
     ) {
         Words(first.left, MaterialTheme.typography.displayLarge)
@@ -35,7 +36,7 @@ internal fun PosterField(text: LoansText, onOpen: (Loan) -> Unit) {
 internal fun PosterRows(text: LoansText, onOpen: (Loan) -> Unit) {
     text.loans.drop(1).forEach { loan ->
         Column(
-            Modifier.fillMaxWidth().heightIn(min = Space.control).clickable { onOpen(loan) },
+            Modifier.fillMaxWidth().heightIn(min = Space.control).clickable(role = Role.Button) { onOpen(loan) },
             Arrangement.spacedBy(4.dp),
         ) {
             HorizontalDivider(thickness = 4.dp, color = MaterialTheme.colorScheme.onBackground)

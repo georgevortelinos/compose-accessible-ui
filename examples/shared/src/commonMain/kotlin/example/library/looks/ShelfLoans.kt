@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -49,7 +50,7 @@ private val boardColor = Color(0xFF8A5A2B)
 @Composable
 private fun Book(loan: Loan, index: Int, modifier: Modifier, onOpen: (Loan) -> Unit) {
     Surface(
-        modifier = modifier.fillMaxWidth().clickable { onOpen(loan) },
+        modifier = modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(loan) },
         color = BookCovers[index % BookCovers.size],
         contentColor = Color.White,
     ) {

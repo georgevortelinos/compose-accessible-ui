@@ -12,6 +12,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -37,7 +38,7 @@ internal fun SlipRows(text: LoansText, onOpen: (Loan) -> Unit) {
                 space = Space.medium,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onOpen(loan) }
+                    .clickable(role = Role.Button) { onOpen(loan) }
                     .heightIn(min = Space.control)
                     .padding(vertical = Space.medium),
                 lead = { Stamp(loan.date, urgent = index == 0) },

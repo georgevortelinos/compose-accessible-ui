@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -55,8 +56,9 @@ internal fun BackButton(text: String, onClick: () -> Unit, color: Color = Color.
 }
 
 /**
- * Screen readers say this text when it changes. It is next to the button that changes it, because
- * with large text only a small part of the page is visible.
+ * Something that has just happened. Screen readers say it when it appears, so show it only then: a
+ * [News] that is there from the start is read before the title of the page. It is next to the
+ * button that caused it, because with large text only a small part of the page is visible.
  */
 @Composable
 internal fun News(text: String) {
@@ -95,8 +97,9 @@ internal fun MainButton(text: String, onClick: () -> Unit) {
     }
 }
 
+/** @param spoken for a button that is repeated in a list: the visible words first, then what it is about. */
 @Composable
-internal fun SecondButton(text: String, onClick: () -> Unit) {
+internal fun SecondButton(text: String, spoken: String? = null, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().heightIn(min = Space.control),
@@ -104,6 +107,8 @@ internal fun SecondButton(text: String, onClick: () -> Unit) {
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         contentPadding = PaddingValues(Space.small),
     ) {
-        Words(text, MaterialTheme.typography.labelLarge, align = TextAlign.Center)
+        // On the text, not on the button: there, the visible words would be read as well.
+        val name = if (spoken == null) Modifier else Modifier.semantics { contentDescription = spoken }
+        Words(text, MaterialTheme.typography.labelLarge, name, TextAlign.Center)
     }
 }

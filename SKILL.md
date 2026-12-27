@@ -44,7 +44,9 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - One word is never cut in two. Shrinking a little is allowed only for this (`WholeWords.kt`).
 - Text and buttons use `sp`; padding, gaps and pictures use `dp`, so large text does not waste its room on larger gaps.
 - In a form, the label, help and error are above the field. The keyboard covers what is below it (`FormField.kt`).
-- Result messages appear next to the button that caused them. At large text, the top of the page is out of sight.
+- Result messages appear next to the button that caused them, and only then. At large text, the top of the page is out of sight; and a screen reader reads a live message that is there from the start before the title.
+- An item that was just pressed does not disappear: VoiceOver would start again at the top. It stays, with a message and a way back.
+- A button that is repeated in a list also says what it is about: "Remove, Bread for Beginners".
 - A visible way back with a word on it. iPhone has no system back button.
 - Colour is never the only sign of a state.
 
@@ -55,7 +57,8 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - [ ] Contrast: 4.5 for text, 3 for borders and icons that carry meaning, in light and dark
 - [ ] Pressable things are at least 48 dp high and wide as people see them; 56 dp for older people
 - [ ] Pictures looked at, light and dark: one thing is clearly first, the picture tells something, and it is the page of this app and no other
-- [ ] Headings marked, decoration silent, rows read as one item, state is spoken
+- [ ] Headings marked, decoration silent, rows read as one item, state is spoken, nothing is said twice
+- [ ] Listened to once with TalkBack and VoiceOver (`listen-android.py`, `listen-ios.sh`), also after pressing the main button
 - [ ] What was run and what was not is told to the person. Tests do not replace TalkBack and VoiceOver on a real phone
 
 ## Files
@@ -67,10 +70,10 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 | `references/text-size.md` | Anything about how text grows, or an iPhone that differs from Android |
 | `references/layout.md` | Rows, pinned buttons, long words, long languages |
 | `references/forms.md` | Any text field, errors, keyboard, passwords, suggestions |
-| `references/screen-readers.md` | TalkBack, VoiceOver, touch size, contrast, motion |
+| `references/screen-readers.md` | TalkBack, VoiceOver, lists with buttons, messages, touch size, contrast, motion |
 | `references/android-ios.md` | Insets, keyboard, back, other platform differences |
 | `references/testing.md` | UI tests for large text |
 
-`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names. Do not copy the library look or the way its pages are built.
+`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `WishPage.kt` a list made for screen readers, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names. Do not copy the library look or the way its pages are built.
 
-Facts in the references are marked: **[ran]** seen in this project's tests or on a simulator, **[docs]** in official documentation, **[source]** read in the Compose 1.13.0 source, **[advice]** a judgement. They were checked with Compose Multiplatform 1.13.0. With another version, check again those marked [ran] or [source].
+Facts in the references are marked: **[heard]** said by TalkBack or VoiceOver on an emulator or simulator, **[ran]** seen in this project's tests or on a simulator, **[docs]** in official documentation, **[source]** read in the Compose 1.13.0 source, **[advice]** a judgement. They were checked with Compose Multiplatform 1.13.0. With another version, check again those marked [ran] or [source].

@@ -1,0 +1,18 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 77;
+	objects = {
+		A00000000000000000000001 = {isa = PBXProject; buildConfigurationList = A00000000000000000000010; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; knownRegions = (en); mainGroup = A00000000000000000000002; targets = (A00000000000000000000005); };
+		A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000003, A00000000000000000000004); sourceTree = "<group>"; };
+		A00000000000000000000003 = {isa = PBXFileSystemSynchronizedRootGroup; path = ListenTests; sourceTree = "<group>"; };
+		A00000000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = ListenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000005 = {isa = PBXNativeTarget; name = ListenTests; productName = ListenTests; productType = "com.apple.product-type.bundle.ui-testing"; productReference = A00000000000000000000004; buildConfigurationList = A00000000000000000000011; buildPhases = (A00000000000000000000006); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A00000000000000000000003); };
+		A00000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000012); defaultConfigurationName = Debug; };
+		A00000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000013); defaultConfigurationName = Debug; };
+		A00000000000000000000012 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 27.0; }; };
+		A00000000000000000000013 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = example.listen; GENERATE_INFOPLIST_FILE = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = 1; CODE_SIGNING_ALLOWED = NO; }; };
+	};
+	rootObject = A00000000000000000000001;
+}

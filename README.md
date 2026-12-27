@@ -4,7 +4,7 @@ A skill for [Claude](https://claude.com/claude-code) about one thing: Compose Mu
 
 ![The same screen before and after, at normal and at the largest text size](images/before-after.png)
 
-> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design is a judgement, shown on a few example screens. The parts about screen readers and motion are shorter. Not covered yet: lists, dialogs, navigation bars, tablets and right-to-left languages.
+> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design is a judgement, shown on a few example screens. The part about screen readers comes from listening to TalkBack and VoiceOver on an emulator and a simulator, not on real phones. The part about motion is short. Not covered yet: lists, dialogs, navigation bars, tablets and right-to-left languages.
 
 ## What it does
 
@@ -14,7 +14,8 @@ With this skill, Claude
 - sets up a Material 3 theme for light and dark, with normal text that grows with the phone's setting and is never capped
 - builds layouts that change when text is large: columns go below each other, pages scroll, the main button stays reachable, words stay whole
 - builds forms where the question, the error and the answer stay visible above the keyboard
-- takes care of TalkBack, VoiceOver, touch size, contrast and reduced motion
+- makes pages that make sense when they are only heard, and can print what TalkBack and VoiceOver say on them
+- takes care of touch size, contrast and reduced motion
 - knows where Android and iPhone differ. For example, Compose 1.13.0 enlarges text on iPhone at most 1.8 times, much less than iPhone's own apps
 - writes UI tests that find text that is cut off, split or overlapping
 
@@ -44,9 +45,9 @@ Copy this folder to `~/.claude/skills/compose-accessible-ui` for all your projec
 
 **Compiled:** every Kotlin file in `examples/`, for Android, iPhone and the iPhone simulator. The short snippets inside the reference texts were not compiled on their own.
 
-**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp, and in landscape at the largest text. The example app itself on one Android emulator and one iPhone simulator, the form also with the on-screen keyboard at the largest text, the three looks also in dark and in Greek.
+**Run:** the UI tests, on Android 8 and 17 through Robolectric and on an iOS 27 simulator, in English and Greek, at the default and the largest text, 320 x 568 dp, and in landscape at the largest text. The example app itself on one Android emulator and one iPhone simulator, the form also with the on-screen keyboard at the largest text, the three looks also in dark and in Greek. TalkBack and VoiceOver read the book page, the form, the reading list and the three looks there, in English.
 
-**Not tested:** real phones, TalkBack and VoiceOver speaking, saved names and passwords in forms, right-to-left languages, tablets, iOS versions before 27, Android 7.
+**Not tested:** real phones, people who use a screen reader every day, screen readers in Greek, saved names and passwords in forms, right-to-left languages, tablets, iOS versions before 27, Android 7.
 
 ## Does it help?
 
@@ -78,7 +79,7 @@ You need the Android SDK, and Xcode for iPhone. Run these in `examples/`:
 ./run-ios.sh booted
 ```
 
-Other pages are `bookbefore`, `card` (the form), `poster`, `slip` and `shelf`: `./run-ios.sh booted card`, or on Android:
+Other pages are `bookbefore`, `card` (the form), `wishes` (a list for screen readers), `poster`, `slip` and `shelf`: `./run-ios.sh booted card`, or on Android:
 
 ```bash
 adb shell am start -n example.library/.android.MainActivity --es page card
@@ -90,9 +91,19 @@ To draw the pages into `shared/build/pictures`, without a phone:
 ./gradlew :shared:testAndroidHostTest --tests '*Pictures'
 ```
 
+To read what VoiceOver or TalkBack says on a page (the first lines of each script say what it needs):
+
+```bash
+./listen-ios.sh <simulator id> wishes
+```
+
+```bash
+./listen-android.py wishes
+```
+
 ## How it was made
 
-This skill was built with Claude: Claude wrote the text and the code, and an Android developer set the goal. This is a first version: the rules have not had a full human review yet. Facts are marked with how they were checked: run, official documentation, Compose source code, or advice. If you find a mistake, please open an issue.
+This skill was built with Claude: Claude wrote the text and the code, and an Android developer set the goal. This is a first version: the rules have not had a full human review yet. Facts are marked with how they were checked: heard, run, official documentation, Compose source code, or advice. If you find a mistake, please open an issue.
 
 ## Licence
 
