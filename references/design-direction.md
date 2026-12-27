@@ -71,7 +71,7 @@ Most pages are about something that can be drawn: a plant, a house, a suitcase, 
 
 Some pages have nothing to draw: settings, a long form, a legal text. Then none is right. An empty grey box is not a picture, and an icon before every line is not decoration. If the drawing only repeats the words, describe it to nobody; if it says more, give it a `contentDescription`.
 
-This part comes from one blind comparison, in which the page with the drawn thing was preferred (see the README). It is **[advice]**, not a finding.
+This part comes from two small blind comparisons by one person (see the README). In both, a page with the thing drawn whole came first. It is **[advice]**, not a finding.
 
 ## 6. Make it survive
 

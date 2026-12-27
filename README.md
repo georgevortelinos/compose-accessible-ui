@@ -50,13 +50,15 @@ Copy this folder to `~/.claude/skills/compose-accessible-ui` for all your projec
 
 ## Does it help?
 
-Two small trials, not a proof. The first was done before the parts about forms and the longer part about design were added. Two fresh Claude agents built the same new screen for another app, one with the skill and one without.
+Three small trials, not a proof. The first was done before the parts about forms and the longer part about design were added. Two fresh Claude agents built the same new screen for another app, one with the skill and one without.
 
 - Both screens scrolled, kept all content and had their own look.
 - With the skill, the code compiled and all its tests passed at the first try, on both platforms. Text on iPhone grew as far as in Apple's own apps.
 - Without it, the code compiled, but three of its own tests failed on iPhone. These were false alarms from `hasVisualOverflow`, which the skill warns about. Its text stopped at 1.8 times on iPhone, and a long Greek surname was cut in two at the largest text. The screen made with the skill kept the same name whole.
 
 A second trial, after the longer part about design was added, asked for a page of a bicycle repair shop. One person saw both pages without knowing which was which, and **preferred the one made without the skill**. It showed the customer's whole bicycle, with the worn tyre in red and the shop's question pointing at it. The page made with the skill was tidy, but its picture was only decoration, and it was built much like one of the examples here. Its text did grow further on iPhone. It also took more time (342 seconds instead of 234) and about half as many tokens again. The design guide was changed because of this.
+
+A third trial tested the changed guide with a page of an open-air pool: two pages with the skill, two without. The same person saw all four in random order, again without knowing which was which. **First place went to a page made with the skill, second place to one made without it.** The other two were not ranked. All four compiled, their own Android tests passed, and no cut-off text was seen on one iPhone simulator (top of the page only) and one Android emulator. The pages with the skill needed more than twice as much code, about 60 % more tokens and about 70 % more time. So the change seems to have helped, but the skill does not win every time.
 
 In a separate check, an agent that saw only skill descriptions chose this skill correctly for 18 of 18 requests (`evals/trigger-queries.json`). The description was changed a little and three requests were added afterwards; this was not checked again. The usual automatic trigger test was not run.
 
