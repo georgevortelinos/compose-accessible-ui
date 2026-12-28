@@ -24,7 +24,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 
 - **On iPhone, Compose stops too early.** Its largest scale is 1.8, so 18 sp becomes 32 points; Apple's own scaling makes it 51. Using `sp` is not enough. Either close the gap (`SystemSized.ios.kt`) or tell the person that it is there. See `references/text-size.md`.
 - **Do not calculate with `fontScale`.** On Android at 200 %, 18 sp becomes 30 dp, not 36, and 30 sp becomes 38. Convert with `LocalDensity` (`sp.toDp()`), or measure the text.
-- **Do not switch layouts at a font scale limit** such as `if (fontScale > 1.3f)`. The language and screen width matter as much. Ask whether the content fits (`SideBySide.kt`).
+- **Do not switch layouts at a font scale limit** such as `if (fontScale > 1.3f)`. The language and screen width matter as much. Ask whether the content fits (`SideBySide.kt`). `BoxWithConstraints` can answer too, but crashes inside `IntrinsicSize` parents.
 - **Fixed heights cut text off.** Use `heightIn(min = …)`, and let the screen scroll.
 - **`hasVisualOverflow` in tests gives false alarms.** Use the checks in `TextChecks.kt`.
 - **`DeviceConfigurationOverride.FontScale` throws on iOS**, so it cannot be used in shared tests.
@@ -47,6 +47,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - Result messages appear next to the button that caused them, and only then. At large text, the top of the page is out of sight; and a screen reader reads a live message that is there from the start before the title.
 - An item that was just pressed does not disappear: VoiceOver would start again at the top. It stays, with a message and a way back.
 - A button that is repeated in a list also says what it is about: "Remove, Bread for Beginners".
+- A bottom bar has at most four places, all names in one size. When they do not fit, it gets two rows (`BottomBar.kt`). A page with one task has no bar.
 - A visible way back with a word on it. iPhone has no system back button.
 - Colour is never the only sign of a state.
 
@@ -59,6 +60,7 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 - [ ] Pictures looked at, light and dark: one thing is clearly first, the picture tells something, and it is the page of this app and no other
 - [ ] Headings marked, decoration silent, rows read as one item, state is spoken, nothing is said twice
 - [ ] Listened to once with TalkBack and VoiceOver (`listen-android.py`, `listen-ios.sh`), also after pressing the main button
+- [ ] For a whole app or more than a few screens: one test that walks through all of it (`WalkTest.kt`), also after presses and with errors
 - [ ] What was run and what was not is told to the person. Tests do not replace TalkBack and VoiceOver on a real phone
 
 ## Files
@@ -68,12 +70,12 @@ For a small fix, go straight to the step it belongs to. For a review, use the ch
 | `references/design-direction.md` | A new look, a choice of looks, or "it looks too plain" |
 | `references/theme.md` | Colours, text styles, spacing, dark theme |
 | `references/text-size.md` | Anything about how text grows, or an iPhone that differs from Android |
-| `references/layout.md` | Rows, pinned buttons, long words, long languages |
+| `references/layout.md` | Rows, pinned buttons, bottom bars, long words, long languages |
 | `references/forms.md` | Any text field, errors, keyboard, passwords, suggestions |
 | `references/screen-readers.md` | TalkBack, VoiceOver, lists with buttons, messages, touch size, contrast, motion |
 | `references/android-ios.md` | Insets, keyboard, back, other platform differences |
-| `references/testing.md` | UI tests for large text |
+| `references/testing.md` | UI tests for large text, long lists, a walk through the whole app |
 
-`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `WishPage.kt` a list made for screen readers, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names. Do not copy the library look or the way its pages are built.
+`examples/` is a small project that compiles. The code is in `examples/shared/src/`: `BookPageBefore.kt` and `BookPage.kt` are the same screen before and after, `CardPage.kt` is a form, `WishPage.kt` a list made for screen readers, `home/` puts the pages behind a bottom bar, `looks/` has one page in three directions, `form/`, `layout/` and `theme/` hold the reusable parts, and `commonTest/` holds the checks. Adapt these parts to the project's own names. Do not copy the library look or the way its pages are built.
 
 Facts in the references are marked: **[heard]** said by TalkBack or VoiceOver on an emulator or simulator, **[ran]** seen in this project's tests or on a simulator, **[docs]** in official documentation, **[source]** read in the Compose 1.13.0 source, **[advice]** a judgement. They were checked with Compose Multiplatform 1.13.0. With another version, check again those marked [ran] or [source].

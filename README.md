@@ -4,7 +4,7 @@ A skill for [Claude](https://claude.com/claude-code) about one thing: Compose Mu
 
 ![The same screen before and after, at normal and at the largest text size](images/before-after.png)
 
-> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design is a judgement, shown on a few example screens. The part about screen readers comes from listening to TalkBack and VoiceOver on an emulator and a simulator, not on real phones. The part about motion is short. Not covered yet: lists, dialogs, navigation bars, tablets and right-to-left languages.
+> **Early version, work in progress.** Large text is the part that is tested well. The advice about visual design is a judgement, shown on a few example screens. The part about screen readers comes from listening to TalkBack and VoiceOver on an emulator and a simulator, not on real phones. The part about motion is short. Not covered yet: dialogs, tablets and right-to-left languages.
 
 ## What it does
 
@@ -79,7 +79,7 @@ You need the Android SDK, and Xcode for iPhone. Run these in `examples/`:
 ./run-ios.sh booted
 ```
 
-Other pages are `bookbefore`, `card` (the form), `wishes` (a list for screen readers), `poster`, `slip` and `shelf`: `./run-ios.sh booted card`, or on Android:
+Other pages are `bookbefore`, `card` (the form), `wishes` (a list for screen readers), `app` (all of them behind a bottom bar), `poster`, `slip` and `shelf`: `./run-ios.sh booted card`, or on Android:
 
 ```bash
 adb shell am start -n example.library/.android.MainActivity --es page card

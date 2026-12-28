@@ -12,6 +12,9 @@ import androidx.compose.ui.unit.sp
  * two. It never makes text smaller to save lines.
  *
  *     Text(title, style = style, autoSize = WholeWords(style.fontSize))
+ *
+ * Give the style a `lineHeight` in `em`. In `sp` it keeps its size when the letters shrink, and the
+ * lines stand too far apart.
  */
 data class WholeWords(val size: TextUnit, val smallest: TextUnit = 14.sp) : TextAutoSize {
 

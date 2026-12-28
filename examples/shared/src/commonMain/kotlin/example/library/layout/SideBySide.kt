@@ -17,7 +17,10 @@ fun SideBySide(space: Dp, modifier: Modifier = Modifier, content: @Composable ()
     Layout(content, modifier) { children, constraints ->
         if (children.isEmpty()) return@Layout layout(constraints.minWidth, constraints.minHeight) {}
         val gap = space.roundToPx()
-        val width = constraints.maxWidth
+        // No limit when a parent asks how wide this would like to be (`IntrinsicSize`), or scrolls sideways.
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else {
+            children.maxOf { it.maxIntrinsicWidth(Constraints.Infinity) } * children.size + gap * (children.size - 1)
+        }
         val column = (width - gap * (children.size - 1)) / children.size
         val fits = children.all { it.maxIntrinsicWidth(Constraints.Infinity) <= column }
 

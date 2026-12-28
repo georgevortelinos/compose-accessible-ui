@@ -27,7 +27,10 @@ fun BesideOrBelow(
     modifier: Modifier = Modifier,
 ) {
     Layout(listOf(lead, text), modifier) { (leads, texts), constraints ->
-        val width = constraints.maxWidth
+        // No limit when a parent asks how wide this would like to be (`IntrinsicSize`), or scrolls sideways.
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else {
+            leadWidth.roundToPx() + space.roundToPx() + texts.single().maxIntrinsicWidth(Constraints.Infinity)
+        }
         val left = width - leadWidth.roundToPx() - space.roundToPx()
         val beside = left >= width / 2
 

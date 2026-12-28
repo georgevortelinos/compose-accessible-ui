@@ -12,6 +12,9 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
+import example.library.home.EnglishHome
+import example.library.home.GreekHome
+import example.library.home.Home
 import example.library.looks.Direction
 import example.library.looks.EnglishLoans
 import example.library.looks.LoansPage
@@ -33,7 +36,9 @@ class Pictures : ScreenTest() {
 
     private val pages = Direction.entries.map { Page("$it", it.look) { LoansPage(it, EnglishLoans) } } +
         Page("Book", Poster) { BookPage(EnglishBook) {} } +
-        Page("Wishes", Poster) { WishPage(EnglishWishes) {} }
+        Page("Wishes", Poster) { WishPage(EnglishWishes) {} } +
+        Page("App", Poster) { Home(EnglishHome) } +
+        Page("AppGreek", Poster) { Home(GreekHome) }
 
     private fun drawAll(size: String) = runComposeUiTest {
         var page by mutableStateOf(pages.first())
